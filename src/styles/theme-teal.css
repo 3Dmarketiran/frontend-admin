@@ -1,0 +1,52 @@
+/* ==========================================================================
+   3DMarketIran panels — teal theme (mockup palette), loaded after redesign.css
+   Palette: #103B46 deep · #087F83 teal · #21B99A emerald · #F4F8F6 light · #172B30 text
+   Grid: 4px base. Radii 12 (inputs) · 16 (cards) · 24 (pills)
+   ========================================================================== */
+:root{
+  --deep:#103B46; --teal:#087F83; --emerald:#21B99A; --mint:#E3F6F0; --light:#F4F8F6; --ink:#172B30;
+  --neo-bg:#F4F8F6; --neo-surface:#fff; --neo-text:#2D4147; --neo-text-strong:#172B30; --neo-muted:#5B7479;
+  --neo-blue:#087F83; --neo-blue-dark:#103B46; --neo-green:#21B99A;
+  --neo-border:#DDE8E5; --neo-border-strong:#C5D6D2;
+  --color-primary:#103B46; --color-secondary:#087F83; --color-background:#F4F8F6;
+  --font-family:"Plus Jakarta Sans","Vazirmatn",system-ui,sans-serif;
+  --sidebar-w:272px;
+}
+body{background:var(--light);color:var(--ink);}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px;}
+::selection{background:rgba(33,185,154,.22);}
+
+/* Sidebar */
+.sidebar{background:#fff;border-inline-end:1px solid var(--neo-border);padding:24px 16px;}
+.sidebar nav a{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:12px;font-size:14px;line-height:20px;font-weight:600;color:var(--neo-text);transition:background-color .15s ease,color .15s ease;}
+.sidebar nav a:hover{background:var(--light);color:var(--deep);}
+.sidebar nav a.active{background:var(--mint);color:var(--teal);font-weight:700;}
+.sidebar nav a.active .nav-icon{color:var(--teal);}
+.sidebar-heading{font-size:12px;line-height:16px;font-weight:700;letter-spacing:.04em;color:var(--neo-muted);padding:16px 12px 8px;}
+
+/* Top bar */
+.topbar{background:rgba(255,255,255,.9);min-height:72px;padding:12px 32px;}
+.topbar-search,.topbar-search--active{border-radius:24px;background:var(--light);border:1px solid var(--neo-border);}
+
+/* Buttons */
+.btn{min-height:44px;padding:0 16px;border-radius:24px;font-weight:600;}
+.btn-sm{min-height:36px;padding:0 12px;}
+.btn-primary,.btn-dark,.seller-save-button{background:var(--teal)!important;border-color:var(--teal)!important;color:#fff!important;box-shadow:0 1px 2px rgba(8,127,131,.25),0 8px 20px -10px rgba(8,127,131,.55)!important;}
+.btn-primary:hover,.btn-dark:hover,.seller-save-button:hover{background:#066A6D!important;border-color:#066A6D!important;}
+.btn-outline{background:#fff;border:1px solid var(--neo-border-strong);color:var(--deep);}
+.btn-outline:hover{background:var(--mint);border-color:var(--teal);}
+
+/* Cards, stat cards, tables */
+.card,.stat-card,.usage-card{border-radius:16px!important;border:1px solid var(--neo-border)!important;background:#fff!important;box-shadow:0 1px 2px rgba(16,59,70,.04)!important;}
+.stat-card:hover{box-shadow:0 8px 24px -12px rgba(16,59,70,.22)!important;}
+.badge-info{background:var(--mint);color:var(--teal);}
+table th{background:var(--light);color:var(--neo-muted);font-size:12px;font-weight:700;}
+table td,table th{border-color:var(--neo-border);}
+
+/* Inputs */
+input,select,textarea{border-radius:12px;border:1px solid var(--neo-border-strong);background:#fff;color:var(--ink);}
+input:focus,select:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(33,185,154,.18);outline:0;}
+
+@media (max-width:800px){
+  .topbar{padding:8px 12px;min-height:60px;}
+}

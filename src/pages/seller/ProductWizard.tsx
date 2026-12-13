@@ -1853,7 +1853,7 @@ function UploadProgress({
             height: "100%",
             borderRadius: 999,
             background:
-              "var(--color-primary, #2563eb)",
+              "var(--color-primary, #087F83)",
             transition:
               "width 120ms linear",
           }}

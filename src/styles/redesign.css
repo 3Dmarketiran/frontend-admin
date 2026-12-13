@@ -31,7 +31,7 @@ button:active, .btn:active, [role="button"]:active { transform: scale(.975); }
 button:disabled, .btn:disabled { cursor: wait; filter: saturate(.7); }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible,
 textarea:focus-visible, [role="button"]:focus-visible, [role="switch"]:focus-visible {
-  outline: 3px solid color-mix(in srgb, var(--color-primary, #3454d1) 32%, transparent);
+  outline: 3px solid color-mix(in srgb, var(--color-primary, #087F83) 32%, transparent);
   outline-offset: 3px;
 }
 .card, .panel, .stat-card, .metric-card, article.card, .dashboard-card {
@@ -39,7 +39,7 @@ textarea:focus-visible, [role="button"]:focus-visible, [role="switch"]:focus-vis
 }
 @media (hover: hover) and (pointer: fine) {
   .card:hover, .panel:hover, .stat-card:hover, .metric-card:hover, .dashboard-card:hover {
-    border-color: color-mix(in srgb, var(--color-primary, #3454d1) 16%, var(--neo-border, #e7e9ef));
+    border-color: color-mix(in srgb, var(--color-primary, #087F83) 16%, var(--neo-border, #e7e9ef));
   }
 }
 .app-shell, .app-main, .main-content, .content { animation: admin-shell-settle 420ms var(--motion-ease) both; }
@@ -48,7 +48,7 @@ textarea:focus-visible, [role="button"]:focus-visible, [role="switch"]:focus-vis
   transition: background-color 260ms var(--motion-ease), color 260ms var(--motion-ease), transform 260ms var(--motion-ease);
 }
 input, select, textarea { transition: border-color 220ms var(--motion-ease), box-shadow 220ms var(--motion-ease), background-color 220ms var(--motion-ease); }
-input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-primary, #3454d1) 12%, transparent); }
+input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-primary, #087F83) 12%, transparent); }
 
 /* Loading skeletons replace text-only waiting states with visible layout placeholders. */
 .ui-skeleton {

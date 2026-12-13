@@ -35,7 +35,7 @@ export default function SellerProfile() {
   const resolvedLogo = logoPreview || authorizedLogoUrl || seller?.logoUrl || null;
   const [categories, setCategories] = useState<Category[]>([]);
   const [categoryId, setCategoryId] = useState("");
-  const [themeColor, setThemeColor] = useState("#2e6fce");
+  const [themeColor, setThemeColor] = useState("#087F83");
   const [profileError, setProfileError] = useState<string | null>(null);
   const [apiStatus, setApiStatus] = useState<"checking" | "ok" | "error">("checking");
   const logoInputRef = useRef<HTMLInputElement | null>(null);
@@ -78,7 +78,7 @@ export default function SellerProfile() {
     setLogoLoadFailed(false);
     setLogoVersion((value) => value + 1);
     setCategoryId(sellerData.category?.id || "");
-    setThemeColor(sellerData.themeColor || "#2e6fce");
+    setThemeColor(sellerData.themeColor || "#087F83");
 
     if (categoryResponse.status === "fulfilled") {
       setCategories(categoryResponse.value.categories.filter((item) => item.isActive !== false));

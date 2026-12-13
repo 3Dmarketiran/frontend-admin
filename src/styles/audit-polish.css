@@ -1,5 +1,5 @@
 /* 3DMarketIran — final admin/seller visitor QA layer */
-:focus-visible{outline:3px solid rgba(34,52,143,.32)!important;outline-offset:3px}
+:focus-visible{outline:3px solid rgba(16,59,70,.32)!important;outline-offset:3px}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{border-radius:12px}
 .btn{min-height:44px}
 .btn-sm{min-height:38px}

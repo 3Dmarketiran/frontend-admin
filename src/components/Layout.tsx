@@ -36,10 +36,10 @@ export default function Layout({ area }: { area: "admin" | "seller" }) {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const [sellerTheme, setSellerTheme] = useState(user?.seller?.themeColor || "#22348f");
+  const [sellerTheme, setSellerTheme] = useState(user?.seller?.themeColor || "#103B46");
 
   useEffect(() => {
-    if (area === "seller") setSellerTheme(user?.seller?.themeColor || "#22348f");
+    if (area === "seller") setSellerTheme(user?.seller?.themeColor || "#103B46");
   }, [area, user?.seller?.themeColor]);
 
   useEffect(() => {
