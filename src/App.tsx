@@ -18,6 +18,7 @@ import AdminGitHubSettings from "./pages/admin/GitHubSettings";
 import AdminBranding from "./pages/admin/Branding";
 import AdminAuditLogs from "./pages/admin/AuditLogs";
 import AdminSystemHealth from "./pages/admin/SystemHealth";
+import AdminBlog from "./pages/admin/Blog";
 
 import SellerOverview from "./pages/seller/Overview";
 import SellerProducts from "./pages/seller/Products";
@@ -53,6 +54,7 @@ export default function App() {
               <Route path="branding" element={<AdminBranding />} />
               <Route path="audit-logs" element={<AdminAuditLogs />} />
               <Route path="health" element={<AdminSystemHealth />} />
+              <Route path="blog" element={<AdminBlog />} />
             </Route>
 
             <Route path="/seller" element={<Layout area="seller" />}>

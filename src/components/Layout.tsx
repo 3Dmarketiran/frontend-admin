@@ -15,6 +15,7 @@ const ADMIN_NAV = [
   { to: "/admin/analytics", label: "آنالیتیکس", icon: "chart" },
   { to: "/admin/github", label: "GitHub", icon: "link" },
   { to: "/admin/branding", label: "برندینگ / تنظیمات", icon: "palette" },
+  { to: "/admin/blog", label: "بلاگ", icon: "list", superOnly: true },
   { to: "/admin/audit-logs", label: "گزارش‌های رویداد", icon: "list" },
   { to: "/admin/health", label: "سلامت سیستم", icon: "pulse" },
 ];
@@ -68,7 +69,7 @@ export default function Layout({ area }: { area: "admin" | "seller" }) {
   if (area === "seller" && isAdmin) return <Navigate to="/admin" replace />;
   if (area === "seller" && !user.seller) return <Navigate to="/login" replace />;
 
-  const nav = area === "admin" ? ADMIN_NAV : SELLER_NAV;
+  const nav = (area === "admin" ? ADMIN_NAV.filter((item) => !("superOnly" in item && item.superOnly) || user.role === "SUPER_ADMIN") : SELLER_NAV);
   const displayName = area === "seller" ? (user.seller?.storeName || user.email) : roleLabel(user.role);
 
   return (
@@ -85,7 +86,7 @@ export default function Layout({ area }: { area: "admin" | "seller" }) {
       {menuOpen && <button className="mobile-menu-backdrop" aria-label="بستن منو" onClick={() => setMenuOpen(false)} />}
       <aside className={`sidebar${menuOpen ? " open" : ""}`}>
         <div className="brand">
-          <img className="brand-logo-image" src="/3dmarketiran-logo.svg" alt="3DMarketiran" />
+          <img className="brand-logo-image brand-logo-image--lockup" src="/logo-with-text.png" alt="3DMarketIran" width={640} height={158} />
         </div>
         <div className="sidebar-heading">{area === "admin" ? "مدیریت پلتفرم" : "مدیریت فروشگاه"}</div>
         <nav>

@@ -201,7 +201,7 @@ function PlanCard({ plan, onEdit, onDelete, deleting }: { plan: SubscriptionPlan
   return <div className="card" style={{ display: "flex", flexDirection: "column", gap: 14 }}>
     <div style={{ display: "flex", justifyContent: "space-between", gap: 10 }}>
       <div><div style={{ fontWeight: 800, fontSize: "1.08rem" }}>{plan.name}</div><div className="form-help">{formatDuration(plan.durationDays)}</div></div>
-      <span className={`badge ${plan.isActive ? "badge-success" : "badge-muted"}`}>{plan.isActive ? "فعال" : "غیرفعال"}</span>
+      <span className={`badge ${plan.isActive ? "badge-success" : "badge-muted"}`}>{plan.isActive ? "فعال" : "غیرفعال"}</span>{plan.isPublic === false ? <span className="badge badge-warning">مخفی (اختصاصی)</span> : null}
     </div>
     <div><div style={{ fontSize: "1.45rem", fontWeight: 900 }}>{plan.price.toLocaleString("fa-IR")}</div><div className="form-help">قیمت پلن</div></div>
     <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
