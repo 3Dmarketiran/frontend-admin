@@ -79,9 +79,9 @@ export default function AdminBlog() {
       status,
     };
     try {
-      if (draft.id) await api.put(`/api/admin/blog/${draft.id}`, body);
-      else await api.post("/api/admin/blog", body);
-      push(status === "PUBLISHED" ? "مقاله منتشر شد." : "پیش‌نویس ذخیره شد.", "success");
+      const res = (draft.id ? await api.put(`/api/admin/blog/${draft.id}`, body) : await api.post("/api/admin/blog", body)) as { siteRebuild?: { ok: boolean } | null } | undefined;
+      if (res?.siteRebuild && !res.siteRebuild.ok) push("مقاله ذخیره شد اما ارسال به سایت اصلی ناموفق بود (تنظیمات GitHub را بررسی کنید).", "error");
+      else push(status === "PUBLISHED" ? "مقاله منتشر شد؛ ساخت صفحهٔ سئو در سایت اصلی چند دقیقه طول می‌کشد." : "پیش‌نویس ذخیره شد.", "success");
       setDraft(null);
       await load();
     } catch (err) {
@@ -114,14 +114,14 @@ export default function AdminBlog() {
   if (draft) {
     return (
       <>
-        <PageHeader title={draft.id ? "ویرایش مقاله" : "مقاله جدید"} description="برای تیتر بخش‌ها از ## در ابتدای خط استفاده کنید؛ پاراگراف‌ها را با یک خط خالی جدا کنید." />
+        <PageHeader title={draft.id ? "ویرایش مقاله" : "مقاله جدید"} description="برای تیتر بخش‌ها از ## در ابتدای خط استفاده کنید؛ پاراگراف‌ها را با یک خط خالی جدا کنید. برای سئو: عنوان شامل عبارت اصلی، حداقل ۶۰۰ کلمه، چند تیتر ## و پاسخ مستقیم به سؤال کاربر در پاراگراف اول." />
         <div className="card">
           <div className="form-group"><label>عنوان</label><input value={draft.title} onChange={(e) => setDraft({ ...draft, title: e.target.value })} maxLength={200} /></div>
           <div className="form-row">
-            <div className="form-group"><label>نامک (slug) — اختیاری</label><input dir="ltr" value={draft.slug} onChange={(e) => setDraft({ ...draft, slug: e.target.value })} placeholder="my-first-post" /></div>
+            <div className="form-group"><label>نامک (slug) — بهتر است انگلیسی و کوتاه باشد</label><input dir="ltr" value={draft.slug} onChange={(e) => setDraft({ ...draft, slug: e.target.value })} placeholder="my-first-post" /></div>
             <div className="form-group"><label>آدرس تصویر کاور — اختیاری</label><input dir="ltr" value={draft.coverUrl} onChange={(e) => setDraft({ ...draft, coverUrl: e.target.value })} placeholder="https://…" /></div>
           </div>
-          <div className="form-group"><label>خلاصه (برای کارت و سئو)</label><textarea value={draft.excerpt} onChange={(e) => setDraft({ ...draft, excerpt: e.target.value })} maxLength={400} rows={2} /></div>
+          <div className="form-group"><label>خلاصه (توضیح متای گوگل) — ۱۲۰ تا ۱۶۰ نویسه</label><textarea value={draft.excerpt} onChange={(e) => setDraft({ ...draft, excerpt: e.target.value })} maxLength={400} rows={2} /><div className="form-help" style={{ color: draft.excerpt.length >= 120 && draft.excerpt.length <= 160 ? "#0B7A5A" : undefined }}>{draft.excerpt.length} نویسه</div></div>
           <div className="form-group"><label>متن مقاله</label><textarea value={draft.content} onChange={(e) => setDraft({ ...draft, content: e.target.value })} rows={18} style={{ lineHeight: 1.9 }} placeholder={"## تیتر بخش اول\n\nپاراگراف اول…\n\n## تیتر بخش دوم\n\nپاراگراف دوم…"} /></div>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
             <button type="button" className="btn btn-primary" disabled={saving} onClick={() => save("PUBLISHED")}>{saving ? "در حال ذخیره…" : "انتشار"}</button>
